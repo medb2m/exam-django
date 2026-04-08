@@ -1,0 +1,12 @@
+<h2>Détails de la chambre {{ room.room_number }}</h2>
+<p>Catégorie : {{ room.category.category_name }} | Capacité : {{ room.capacity }} | Prix : {{ room.price_per_night }} TND</p>
+
+<h3>Réservations associées :</h3>
+<ul>
+    {% for res in room.reservations.all %}
+        <li>{{ res.client.first_name }} {{ res.client.last_name }} : du {{ res.checkin_date }} au {{ res.checkout_date }}</li>
+    {% empty %}
+        <li>Aucune réservation</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'room_list' %}">Retour à la liste</a>

@@ -1,0 +1,12 @@
+<h2>Détails de la chambre {{ vehicule.vehicule_number }}</h2>
+<p>Catégorie : {{ vehicule.category.category_name }} | Capacité : {{ vehicule.capacity }} | Prix : {{ vehicule.price_per_night }} TND</p>
+
+<h3>Réservations associées :</h3>
+<ul>
+    {% for res in vehicule.reservations.all %}
+        <li>{{ res.client.first_name }} {{ res.client.last_name }} : du {{ res.checkin_date }} au {{ res.checkout_date }}</li>
+    {% empty %}
+        <li>Aucune réservation</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'vehicule_list' %}">Retour à la liste</a>

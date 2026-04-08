@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aide-Mémoire — Contraintes Django models.py</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --paper: #fafaf7;
+      --accent: #e63946;
+      --accent2: #2563eb;
+      --accent3: #059669;
+      --accent4: #7c3aed;
+      --accent5: #d97706;
+      --rule: #d1d0cb;
+      --code-bg: #1a1a2e;
+      --code-text: #e2e8f0;
+      --highlight: #fef08a;
+      --section-bg: #f0f0eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      background: #e8e8e3;
+      color: var(--ink);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      background: var(--paper);
+      margin: 10mm auto;
+      padding: 10mm 12mm;
+      box-shadow: 0 4px 40px rgba(0,0,0,0.18);
+    }
+
+    /* ── HEADER ── */
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+
+    .header-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .header-title span {
+      color: var(--accent);
+    }
+    .header-sub {
+      font-size: 10px;
+      font-weight: 400;
+      color: #555;
+      margin-top: 2px;
+    }
+    .header-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 4px 8px;
+      letter-spacing: 1px;
+    }
+
+    /* ── GRID LAYOUT ── */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .span-2 { grid-column: span 2; }
+    .span-3 { grid-column: span 3; }
+
+    /* ── SECTION CARD ── */
+    .card {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .card-header .num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      opacity: 0.4;
+      line-height: 1;
+    }
+    .card-header .title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .card-header .tag {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      background: rgba(255,255,255,0.15);
+      padding: 2px 5px;
+    }
+
+    .card-body { padding: 7px 8px; }
+
+    /* ── TABLES ── */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5px;
+    }
+    thead tr {
+      background: var(--section-bg);
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 6px;
+      text-align: left;
+      border-bottom: 1.5px solid var(--ink);
+      color: #333;
+    }
+    td {
+      padding: 4px 6px;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #f5f5f0; }
+
+    /* ── CODE ── */
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      background: #e8e7e0;
+      padding: 1px 4px;
+      border-radius: 2px;
+      color: var(--accent2);
+      word-break: break-all;
+    }
+
+    .code-block {
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8.5px;
+      line-height: 1.6;
+      padding: 8px 10px;
+      overflow-x: auto;
+      margin-top: 0;
+    }
+    .code-block .kw  { color: #c792ea; }
+    .code-block .fn  { color: #82aaff; }
+    .code-block .str { color: #c3e88d; }
+    .code-block .cm  { color: #546e7a; font-style: italic; }
+    .code-block .cls { color: #ffcb6b; }
+    .code-block .err { color: #ff5370; }
+    .code-block .num { color: #f78c6c; }
+
+    /* ── MATH ── */
+    .math {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--accent);
+      font-size: 9px;
+      font-weight: 700;
+    }
+
+    /* ── PILL TAGS ── */
+    .pill {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 2px;
+      color: white;
+    }
+    .pill-red    { background: var(--accent); }
+    .pill-blue   { background: var(--accent2); }
+    .pill-green  { background: var(--accent3); }
+    .pill-purple { background: var(--accent4); }
+    .pill-orange { background: var(--accent5); }
+
+    /* ── REGEX TABLE ── */
+    .regex-row td:first-child {
+      font-weight: 700;
+      font-size: 9px;
+    }
+    .regex-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .regex-ex {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 8px;
+      color: var(--accent3);
+    }
+
+    /* ── CLEAN SECTION ── */
+    .clean-intro {
+      font-size: 9.5px;
+      color: #444;
+      padding: 5px 8px;
+      background: #f7f6f0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .clean-intro strong { color: var(--ink); }
+
+    /* ── STRUCTURE OPTIONS ── */
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      padding: 7px 8px;
+    }
+    .option-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 5px 7px;
+      border-left: 3px solid var(--accent2);
+      background: #f0f4ff;
+    }
+    .option-item code {
+      background: none;
+      padding: 0;
+      font-size: 9px;
+      color: var(--accent2);
+    }
+    .option-item p {
+      font-size: 8.5px;
+      color: #444;
+    }
+
+    /* ── TRADUCTION TABLE ── */
+    .trad-table td:first-child {
+      font-style: italic;
+      color: #333;
+      font-size: 9px;
+    }
+    .arrow {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8px;
+      color: #666;
+    }
+    footer .logo {
+      font-weight: 800;
+      font-size: 9px;
+      color: var(--ink);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background: white; }
+      .page {
+        margin: 0;
+        padding: 8mm 10mm;
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    /* ── PRINT BTN ── */
+    .print-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: var(--paper);
+      border: none;
+      padding: 10px 18px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      z-index: 100;
+      box-shadow: 3px 3px 0 var(--accent);
+      transition: transform 0.1s;
+    }
+    .print-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--accent); }
+    .print-btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--accent); }
+    @media print { .print-btn { display: none; } }
+  </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">⎙ IMPRIMER</button>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <div>
+      <div class="header-title">Aide-Mémoire <span>models.py</span> — Contraintes Django</div>
+      <div class="header-sub">Couteau Suisse · Validateurs · Regex · Relations entre champs · Contraintes SQL</div>
+    </div>
+    <div class="header-badge">DJANGO ORM</div>
+  </header>
+
+  <!-- ROW 1: comparaisons + regex -->
+  <div class="grid-2" style="margin-bottom:8px">
+
+    <!-- SECTION 1 -->
+    <div class="card">
+      <div class="card-header">
+        <span class="num">01</span>
+        <span class="title">Comparaisons Mathématiques</span>
+        <span class="tag">validators=[...]</span>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table>
+          <thead>
+            <tr>
+              <th>Logique</th>
+              <th>Validateur</th>
+              <th>Exemple de code</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="math">&gt; 0</span> Strictement sup.</td>
+              <td><code>MinValueValidator(1)</code></td>
+              <td><code>IntegerField(validators=[MinValueValidator(1)])</code></td>
+            </tr>
+            <tr>
+              <td><span class="math">≥ 18</span> Sup. ou égal</td>
+              <td><code>MinValueValidator(18)</code></td>
+              <td><code>IntegerField(validators=[MinValueValidator(18)])</code></td>
+            </tr>
+            <tr>
+              <td><span class="math">≤ 100</span> Inf. ou égal</td>
+              <td><code>MaxValueValidator(100)</code></td>
+              <td><code>IntegerField(validators=[MaxValueValidator(100)])</code></td>
+            </tr>
+            <tr>
+              <td><span class="math">[10, 20]</span> Intervalle</td>
+              <td>Liste de deux</td>
+              <td><code>validators=[MinValueValidator(10), MaxValueValidator(20)]</code></td>
+            </tr>
+            <tr>
+              <td>Min. longueur texte</td>
+              <td><code>MinLengthValidator(X)</code></td>
+              <td><code>CharField(validators=[MinLengthValidator(5)])</code></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="padding:5px 8px;background:#fff8f0;border-top:1px solid var(--rule);font-size:8.5px;color:#555">
+          💡 <strong>Import :</strong> <code>from django.core.validators import MinValueValidator, MaxValueValidator, MinLengthValidator</code>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="card">
+      <div class="card-header" style="background: #1a1a2e">
+        <span class="num">02</span>
+        <span class="title">Formats de Texte (Regex)</span>
+        <span class="tag">RegexValidator(r'...')</span>
+      </div>
+      <div class="card-body" style="padding:0">
+        <table class="regex-row">
+          <thead>
+            <tr>
+              <th>Type de Format</th>
+              <th>Pattern Regex</th>
+              <th>Explication</th>
+              <th>Exemple</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Que des lettres</td>
+              <td><span class="regex-code">r'^[A-Za-z]+$'</span></td>
+              <td>Nom ou code sans chiffres</td>
+              <td><span class="regex-ex">PARIS</span></td>
+            </tr>
+            <tr>
+              <td>Que des chiffres</td>
+              <td><span class="regex-code">r'^\d+$'</span></td>
+              <td>Code postal, n° de tél</td>
+              <td><span class="regex-ex">75001</span></td>
+            </tr>
+            <tr>
+              <td>Préfixe imposé</td>
+              <td><span class="regex-code">r'^ABC\d+'</span></td>
+              <td>Commence par ABC + chiffres</td>
+              <td><span class="regex-ex">ABC102</span></td>
+            </tr>
+            <tr>
+              <td>Format fixe</td>
+              <td><span class="regex-code">r'^[A-Z]{2}\d{3}$'</span></td>
+              <td>2 majusc. + 3 chiffres exactement</td>
+              <td><span class="regex-ex">FR001</span></td>
+            </tr>
+            <tr>
+              <td>Contenu obligatoire</td>
+              <td><span class="regex-code">r'.*SPECIAL.*'</span></td>
+              <td>Doit contenir "SPECIAL" n'importe où</td>
+              <td><span class="regex-ex">PRIX_SPECIAL_ETE</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="code-block">
+<span class="kw">from</span> django.core.validators <span class="kw">import</span> <span class="cls">RegexValidator</span>
+code = models.<span class="fn">CharField</span>(
+&nbsp;&nbsp;&nbsp;max_length=<span class="num">10</span>,
+&nbsp;&nbsp;&nbsp;validators=[<span class="cls">RegexValidator</span>(r<span class="str">'^[A-Z]{2}\d{3}$'</span>,
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;message=<span class="str">"Format : 2 lettres + 3 chiffres"</span>)]
+)</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 2: clean + structure -->
+  <div class="grid-2" style="margin-bottom:8px">
+
+    <!-- SECTION 3 -->
+    <div class="card">
+      <div class="card-header" style="background:#1e3a5f">
+        <span class="num">03</span>
+        <span class="title">Relations entre Champs — <code style="font-size:10px;color:#7dd3fc">def clean(self)</code></span>
+        <span class="tag">Méthode de la classe</span>
+      </div>
+      <div class="clean-intro">
+        Gérer le <strong>"Si A alors B"</strong>. Se place <strong>après les champs</strong>, dans la classe du modèle.
+        Ne pas oublier : <code>super().clean()</code> si héritage.
+      </div>
+      <div class="code-block" style="font-size:8px">
+<span class="kw">def</span> <span class="fn">clean</span>(self):
+&nbsp;&nbsp;<span class="kw">from</span> django.core.exceptions <span class="kw">import</span> <span class="cls">ValidationError</span>
+
+&nbsp;&nbsp;<span class="cm"># 1. ── Comparaison de DATES (fin ≥ début)</span>
+&nbsp;&nbsp;<span class="kw">if</span> self.date_fin <span class="kw">&lt;</span> self.date_debut:
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span> <span class="cls">ValidationError</span>(<span class="str">"La fin ne peut pas être avant le début."</span>)
+
+&nbsp;&nbsp;<span class="cm"># 2. ── Comparaison de NOMBRES (promo &lt; normal)</span>
+&nbsp;&nbsp;<span class="kw">if</span> self.prix_promo <span class="kw">&gt;=</span> self.prix_normal:
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span> <span class="cls">ValidationError</span>(<span class="str">"La promo doit être &lt; prix normal."</span>)
+
+&nbsp;&nbsp;<span class="cm"># 3. ── Logique de cohérence (Si type='Premium' → prix &gt; 100)</span>
+&nbsp;&nbsp;<span class="kw">if</span> self.type <span class="kw">==</span> <span class="str">'Premium'</span> <span class="kw">and</span> self.prix <span class="kw">&lt;</span> <span class="num">100</span>:
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span> <span class="cls">ValidationError</span>(<span class="str">"Le prix Premium doit être ≥ 100."</span>)
+
+&nbsp;&nbsp;<span class="cm"># 4. ── Champ obligatoire selon condition (Si statut='Actif' → email requis)</span>
+&nbsp;&nbsp;<span class="kw">if</span> self.statut <span class="kw">==</span> <span class="str">'Actif'</span> <span class="kw">and not</span> self.email:
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">raise</span> <span class="cls">ValidationError</span>(<span class="str">"Email obligatoire si statut Actif."</span>)
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="card">
+      <div class="card-header" style="background:#14532d">
+        <span class="num">04</span>
+        <span class="title">Contraintes de Structure (SQL)</span>
+        <span class="tag">Options du champ</span>
+      </div>
+      <div class="options-grid">
+        <div class="option-item" style="border-color: var(--accent)">
+          <code style="color:var(--accent)">unique=True</code>
+          <p>Empêche les doublons dans la BDD.<br><em>Usage : email, CIN, ISBN, numéro de chambre</em></p>
+        </div>
+        <div class="option-item" style="border-color: var(--accent4)">
+          <code style="color:var(--accent4)">null=True, blank=True</code>
+          <p>Rend le champ <strong>optionnel</strong>.<br><em>Usage : champ facultatif dans un formulaire</em></p>
+        </div>
+        <div class="option-item" style="border-color: var(--accent5)">
+          <code style="color:var(--accent5)">default="valeur"</code>
+          <p>Valeur utilisée si rien n'est saisi.<br><em>Ex : <code>default="Disponible"</code>, <code>default=0</code></em></p>
+        </div>
+        <div class="option-item" style="border-color: var(--accent3)">
+          <code style="color:var(--accent3)">editable=False</code>
+          <p>Champ visible mais non modifiable.<br><em>Usage : date de création auto</em></p>
+        </div>
+        <div class="option-item" style="border-color: var(--accent2)">
+          <code style="color:var(--accent2)">auto_now_add=True</code>
+          <p>Date/heure à la <strong>création</strong> seulement.<br><em>Usage : <code>created_at</code></em></p>
+        </div>
+        <div class="option-item" style="border-color: #0891b2">
+          <code style="color:#0891b2">auto_now=True</code>
+          <p>Date/heure à chaque <strong>modification</strong>.<br><em>Usage : <code>updated_at</code></em></p>
+        </div>
+      </div>
+      <div style="padding:5px 8px 6px;background:#f0fdf4;border-top:1px solid var(--rule);font-size:8.5px">
+        💡 <strong>choices=</strong> pour limiter les valeurs acceptées :<br>
+        <code>STATUTS = [('A','Actif'),('I','Inactif')]</code><br>
+        <code>statut = models.CharField(max_length=1, choices=STATUTS, default='A')</code>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ROW 3: traduction table full width -->
+  <div class="card span-3" style="margin-bottom:8px">
+    <div class="card-header" style="background:#44100a">
+      <span class="num">05</span>
+      <span class="title">Table de Traduction — Énoncé → Code</span>
+      <span class="tag">Réflexe d'examen</span>
+    </div>
+    <div class="card-body" style="padding:0">
+      <table class="trad-table">
+        <thead>
+          <tr>
+            <th>Si l'énoncé dit…</th>
+            <th></th>
+            <th>Ton cerveau dit…</th>
+            <th>Code à écrire</th>
+            <th>Catégorie</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>"Ne doit pas être vide"</td>
+            <td class="arrow">→</td>
+            <td>Obligatoire (défaut Django)</td>
+            <td><code>CharField(max_length=100)</code> — rien à ajouter</td>
+            <td><span class="pill pill-blue">Structure</span></td>
+          </tr>
+          <tr>
+            <td>"Optionnel" / "Peut être vide"</td>
+            <td class="arrow">→</td>
+            <td>null + blank</td>
+            <td><code>null=True, blank=True</code></td>
+            <td><span class="pill pill-blue">Structure</span></td>
+          </tr>
+          <tr>
+            <td>"Unique" / "Sans doublons"</td>
+            <td class="arrow">→</td>
+            <td>unique</td>
+            <td><code>unique=True</code></td>
+            <td><span class="pill pill-blue">Structure</span></td>
+          </tr>
+          <tr>
+            <td>"Par défaut à X"</td>
+            <td class="arrow">→</td>
+            <td>default</td>
+            <td><code>default="X"</code> ou <code>default=0</code></td>
+            <td><span class="pill pill-blue">Structure</span></td>
+          </tr>
+          <tr>
+            <td>"Au moins X caractères"</td>
+            <td class="arrow">→</td>
+            <td>MinLengthValidator</td>
+            <td><code>validators=[MinLengthValidator(X)]</code></td>
+            <td><span class="pill pill-green">Validateur</span></td>
+          </tr>
+          <tr>
+            <td>"Maximum X caractères"</td>
+            <td class="arrow">→</td>
+            <td>max_length</td>
+            <td><code>max_length=X</code></td>
+            <td><span class="pill pill-green">Validateur</span></td>
+          </tr>
+          <tr>
+            <td>"Supérieur ou égal à X" / "Au moins X"</td>
+            <td class="arrow">→</td>
+            <td>MinValueValidator</td>
+            <td><code>validators=[MinValueValidator(X)]</code></td>
+            <td><span class="pill pill-green">Validateur</span></td>
+          </tr>
+          <tr>
+            <td>"Inférieur ou égal à X" / "Au maximum X"</td>
+            <td class="arrow">→</td>
+            <td>MaxValueValidator</td>
+            <td><code>validators=[MaxValueValidator(X)]</code></td>
+            <td><span class="pill pill-green">Validateur</span></td>
+          </tr>
+          <tr>
+            <td>"Format : 2 lettres + 3 chiffres"</td>
+            <td class="arrow">→</td>
+            <td>RegexValidator</td>
+            <td><code>validators=[RegexValidator(r'^[A-Z]{2}\d{3}$')]</code></td>
+            <td><span class="pill pill-orange">Regex</span></td>
+          </tr>
+          <tr>
+            <td>"Doit commencer par ABC"</td>
+            <td class="arrow">→</td>
+            <td>Préfixe regex</td>
+            <td><code>validators=[RegexValidator(r'^ABC\d+')]</code></td>
+            <td><span class="pill pill-orange">Regex</span></td>
+          </tr>
+          <tr>
+            <td>"La date de fin doit être après la date de début"</td>
+            <td class="arrow">→</td>
+            <td>def clean()</td>
+            <td><code>if self.date_fin &lt; self.date_debut: raise ValidationError(...)</code></td>
+            <td><span class="pill pill-purple">clean()</span></td>
+          </tr>
+          <tr>
+            <td>"Si type=X, alors prix &gt; Y"</td>
+            <td class="arrow">→</td>
+            <td>def clean()</td>
+            <td><code>if self.type == 'X' and self.prix &lt;= Y: raise ValidationError(...)</code></td>
+            <td><span class="pill pill-purple">clean()</span></td>
+          </tr>
+          <tr>
+            <td>"Parmi les valeurs : A, B, C"</td>
+            <td class="arrow">→</td>
+            <td>choices=</td>
+            <td><code>choices=[('A','Libellé A'), ('B','Libellé B')]</code></td>
+            <td><span class="pill pill-red">Choix</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="logo">Django models.py — Contraintes &amp; Validateurs</div>
+      <div>Aide-mémoire d'examen · Python Django ORM</div>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--accent);font-weight:700">5 CATÉGORIES</div>
+      <div>MinValue · MaxValue · Regex · clean() · Structure SQL</div>
+    </div>
+  </footer>
+
+</div>
+
+</body>
+</html>

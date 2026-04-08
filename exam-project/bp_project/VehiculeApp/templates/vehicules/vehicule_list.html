@@ -1,0 +1,21 @@
+<h2>Vehicules disponibles</h2>
+
+{% if user.is_authenticated %}
+    <p>Bienvenue, {{ user.username }} ! <a href="{% url 'logout' %}">Se déconnecter</a></p>
+{% else %}
+    <p>Veuillez vous connecter pour réserver : <a href="{% url 'login' %}">Se connecter</a></p>
+{% endif %}
+
+<table border="1">
+    <tr>
+        <th>Numéro</th><th>Capacité</th><th>Prix (par jour)</th><th>Réservations</th>
+    </tr>
+    {% for vehicule in vehicules %}
+    <tr>
+        <td>{{ vehicule.vehicule_number }}</td>
+        <td>{{ vehicule.capacity }}</td>
+        <td>{{ vehicule.price_per_day }} TND</td>
+        <td><a href="{% url 'vehicule_detail' vehicule.pk %}">Voir réservations</a></td>
+    </tr>
+    {% endfor %}
+</table>
