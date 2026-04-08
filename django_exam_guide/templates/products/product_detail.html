@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head><title>{{ product.name }}</title></head>
+<body>
+<h1>{{ product.name }}</h1>
+<p>Category: {{ product.category.name }} | Price: {{ product.price }} | Type: {{ product.product_type }}</p>
+
+<h2>Orders for this product:</h2>
+<ul>
+    {% for order in product.orders.all %}
+    <li>{{ order.client.username }} - Qty: {{ order.quantity }} ({{ order.order_date }})</li>
+    {% empty %}
+    <li>No orders yet</li>
+    {% endfor %}
+</ul>
+
+{% if user.is_authenticated %}
+<p><a href="{% url 'create_order' product.pk %}">Place Order</a></p>
+{% endif %}
+
+<p><a href="{% url 'product_list' %}">Back to list</a></p>
+</body>
+</html>
